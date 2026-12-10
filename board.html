@@ -51,6 +51,9 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 .m span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:5px;transition:width .8s ease}
+.who{font-size:13px;margin:10px 0 0;display:grid;gap:4px}
+.who span{padding:4px 8px;border-radius:8px}
+.who .g{background:light-dark(#e6f5ec,#173024)}.who .b{background:light-dark(#fdecea,#3a1d1f)}
 .last{font-size:13px;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px}
 .last b{color:var(--ink)}
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:2px dashed var(--line);border-radius:18px;color:var(--muted)}
@@ -147,8 +150,11 @@ function render(){
     const status=t.done?'<p class="status done">Finished all 6 rounds</p>':'<p class="status">'+(t.round===0?'Just started':'Round '+t.round+' of 6 done')+'</p>';
     const sc=t.done?'<div class="sc"><strong>'+t.score+'%</strong><span>score</span></div>':'';
     const meters=bars.map(b=>'<div class="m"><span>'+b[0]+'</span><div class="bar"><i style="width:'+t.M[b[1]]+'%;background:'+b[2]+'"></i></div><span>'+t.M[b[1]]+'</span></div>').join('');
+    const nm={C:'Kids\' health',L:'Local economy',P:'Public informed',T:'Tesla'};
+    const ks=['C','L','P','T'],gain=ks.filter(k=>t.M[k]>=60),loss=ks.filter(k=>t.M[k]<=40);
+    const who=(t.round>0&&(gain.length||loss.length))?'<div class="who">'+(gain.length?'<span class="g"><b>Good for:</b> '+gain.map(k=>nm[k]).join(', ')+'</span>':'')+(loss.length?'<span class="b"><b>Bad for:</b> '+loss.map(k=>nm[k]+' ('+t.M[k]+')').join(', ')+'</span>':'')+'</div>':'';
     const last=t.last?'<p class="last">Last move: <b>'+esc(t.last)+'</b></p>':'';
-    return '<article class="team'+(flashIds.has(t.id)?' flash':'')+'" data-id="'+esc(t.id)+'"><div class="trow"><div><h2><span class="rank">'+(t.done?'#'+(n+1):'')+'</span>'+esc(t.team)+'</h2>'+status+'</div>'+sc+'</div>'+dots+meters+last+'</article>';
+    return '<article class="team'+(flashIds.has(t.id)?' flash':'')+'" data-id="'+esc(t.id)+'"><div class="trow"><div><h2><span class="rank">'+(t.done?'#'+(n+1):'')+'</span>'+esc(t.team)+'</h2>'+status+'</div>'+sc+'</div>'+dots+meters+who+last+'</article>';
   }).join('');
   flashIds.clear();
 }
