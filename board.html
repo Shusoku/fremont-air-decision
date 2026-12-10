@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 .final .avg{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(56px,8vw,96px);line-height:1}
 .final .split{display:flex;gap:10px}.final .split b{padding:6px 14px;border-radius:999px;color:#fff;font-size:18px}.final .split .y{background:var(--econ)}.final .split .n{background:var(--comm)}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .team{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
 .team.flash{animation:flash 1.4s ease-out}
 @keyframes flash{0%{background:var(--flash)}100%{background:var(--card)}}
@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
     </div>
     <div class="join">
       <div class="qr" id="qr" aria-label="QR code to join the game"></div>
-      <div><b>Scan to play</b><a id="joinlink" href="./">Open the game</a><small>Enter your team name, then start.</small></div>
+      <div><b>Scan to play</b><a id="joinlink" href="./">Open the game</a><small>Enter your name, then start.</small></div>
     </div>
   </header>
   <div class="final" id="final" hidden></div>
@@ -94,7 +94,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
     <span>Meters update after every choice</span>
   </div>
   <div class="foot">
-    <span class="legend" style="margin:0">Teams appear here as soon as they start. Updates come in live.</span>
+    <span class="legend" style="margin:0">Players appear here as soon as they start. Updates come in live.</span>
     <button class="clear" id="clear">Clear board</button>
   </div>
 </div>
@@ -149,7 +149,7 @@ function render(){
   list.sort((a,b)=>(b.done-a.done)||(a.done?(b.score-a.score):(b.round-a.round))||a.team.localeCompare(b.team));
   const done=list.filter(t=>t.done),avg=done.length?Math.round(done.reduce((s,t)=>s+t.score,0)/done.length):null;
   let kids=0,tesla=0;list.forEach(t=>t.picks.forEach(p=>p==='comm'?kids++:tesla++));
-  document.getElementById('stats').innerHTML='<div><strong>'+list.length+'</strong>teams playing</div><div><strong>'+done.length+'</strong>finished</div>'+(avg!==null?'<div><strong>'+avg+'%</strong>average score</div>':'')+'<div><strong>'+list.filter(t=>t.answer==='yes').length+'</strong>said YES</div><div><strong>'+list.filter(t=>t.answer==='no').length+'</strong>said NO</div><div><strong>'+kids+'</strong>choices for the kids</div><div><strong>'+tesla+'</strong>choices for Tesla</div>';
+  document.getElementById('stats').innerHTML='<div><strong>'+list.length+'</strong>players</div><div><strong>'+done.length+'</strong>finished</div>'+(avg!==null?'<div><strong>'+avg+'%</strong>average score</div>':'')+'<div><strong>'+list.filter(t=>t.answer==='yes').length+'</strong>said YES</div><div><strong>'+list.filter(t=>t.answer==='no').length+'</strong>said NO</div><div><strong>'+kids+'</strong>choices for the kids</div><div><strong>'+tesla+'</strong>choices for Tesla</div>';
   const fin=document.getElementById('final');
   if(list.length&&done.length===list.length){
     const y=list.filter(t=>t.answer==='yes').length,n=list.filter(t=>t.answer==='no').length;
@@ -157,11 +157,11 @@ function render(){
     fin.hidden=false;
   }else fin.hidden=true;
   const grid=document.getElementById('grid');
-  if(!list.length){grid.innerHTML='<div class="empty"><h2>Waiting for teams</h2>Scan the code to join. Each team shows up here the moment it starts.</div>';return;}
+  if(!list.length){grid.innerHTML='<div class="empty"><h2>Waiting for players</h2>Scan the code to join. Each person shows up here the moment they start.</div>';return;}
   const bars=[['Kids\' health','C','var(--comm)'],['Local economy','L','var(--econ-m)'],['Public informed','P','var(--pub)'],['Tesla','T','var(--econ)']];
   grid.innerHTML=list.map((t,n)=>{
     const dots='<div class="dots" aria-hidden="true">'+[0,1,2,3].map(k=>'<i class="'+(t.picks[k]||'')+'"></i>').join('')+'</div>';
-    const status=t.done?'<p class="status done">Finished all 4 rounds</p>':'<p class="status">'+(t.round===0?'Just started':'Round '+t.round+' of 4 done')+'</p>';
+    const status=t.done?'<p class="status done">Finished all 4 rounds</p>':'<p class="status">'+(t.round===0?'Playing now':'Halfway there')+'</p>';
     const sc=t.done?'<div class="sc"><strong>'+t.score+'%</strong><span>score</span>'+(t.answer?'<b class="ans '+t.answer+'">'+t.answer.toUpperCase()+'</b>':'')+'</div>':'';
     const meters=bars.map(b=>'<div class="m"><span>'+b[0]+'</span><div class="bar"><i style="width:'+t.M[b[1]]+'%;background:'+b[2]+'"></i></div><span>'+t.M[b[1]]+'</span></div>').join('');
     const nm={C:'Kids\' health',L:'Local economy',P:'Public informed',T:'Tesla'};

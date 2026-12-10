@@ -265,7 +265,9 @@ try{TEAM=localStorage.getItem('fad-team')||'';}catch(e){}
 function send(type,extra){
   if(!TEAM)return;
   const msg=Object.assign({v:1,type:type,id:PID,team:TEAM,M:{T:M.T,L:M.L,C:M.C,P:M.P}},extra||{});
-  try{fetch(CHANNEL,{method:'POST',body:JSON.stringify(msg),keepalive:true}).catch(()=>{});}catch(e){}
+  const body=JSON.stringify(msg);
+  const go=n=>{try{fetch(CHANNEL,{method:'POST',body}).then(r=>{if(!r.ok&&n<6)setTimeout(()=>go(n+1),4000+Math.random()*8000);}).catch(()=>{if(n<6)setTimeout(()=>go(n+1),4000+Math.random()*8000);});}catch(e){}};
+  go(0);
 }
 
 /* Who a score is good for, and why */
@@ -294,11 +296,11 @@ function meters(){
 }
 function dots(){return '<div class="dots" aria-hidden="true">'+rounds.map((r,k)=>'<i class="'+(picks[k]?picks[k].side:(k===i?'now':''))+'"></i>').join('')+'</div>';}
 function intro(){
-  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Four moments from 2019 to 2026, based on real events, two choices each, and every choice carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end your team gets a score and a YES or NO answer to the big question: are the jobs worth the air?</p><label class="tn" for="team">Your team name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="For example, Team Bringhurst" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your team shows up live on the class board.</p>';
+  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Four moments from 2019 to 2026, based on real events, two choices each, and every choice carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end you get a score and a YES or NO answer to the big question: are the jobs worth the air?</p><label class="tn" for="team">Your name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="First name or a nickname" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your result shows up live on the class board. Use a first name or nickname only.</p>';
   const inp=document.getElementById('team');
   const go=()=>{
     const name=inp.value.replace(/\s+/g,' ').trim().slice(0,30);
-    if(!name){inp.classList.add('need');document.getElementById('tnhint').textContent='Type a team name first.';inp.focus();return;}
+    if(!name){inp.classList.add('need');document.getElementById('tnhint').textContent='Type your name first.';inp.focus();return;}
     TEAM=name;try{localStorage.setItem('fad-team',name);}catch(e){}
     i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();send('join',{round:0});show();
   };
@@ -315,7 +317,7 @@ function choose(k){
   if(answered)return;answered=true;
   const o=rounds[i].opts[k];picks[i]={side:o.side,label:o.label,cut:o.cut||0,k};
   for(const x in o.w)M[x]=clamp(M[x]+o.w[x]);meters();
-  send('pick',{round:i+1,side:o.side,label:o.label,picks:picks.map(p=>p.side)});
+  if(i===1)send('pick',{round:i+1,side:o.side,label:o.label,picks:picks.map(p=>p.side)});
   card.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.style.opacity=j===k?1:.4;if(j===k)b.style.borderColor=o.side==='econ'?'var(--econ)':'var(--comm)';});
   card.querySelector('.dots').outerHTML=dots();
   const last=i===rounds.length-1;
