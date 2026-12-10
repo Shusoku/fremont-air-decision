@@ -36,7 +36,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 </style>
 <header class="top">
   <h1>Powered by Progress, Choked by Pollution</h1>
-  <p>Four decisions. Two sides. One neighborhood in Fremont.</p>
+  <p>Four questions. YES or NO. One neighborhood in Fremont.</p>
 </header>
 <div class="scene">
 <svg viewBox="0 0 800 330" role="img" aria-label="The Tesla Fremont plant on the left and Bringhurst Elementary on the right, under a sky that hazes over as pollution rises">
@@ -147,6 +147,10 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 .opt:hover{border-color:var(--ink);transform:translateY(-2px)}
 .opt b{display:block;font-size:17px;margin-bottom:4px}
 .opt span{color:var(--muted);font-size:15px}
+.opt .yn{display:block;font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(34px,5vw,48px);line-height:1;margin-bottom:8px}
+.opt.yes .yn{color:var(--econ)}.opt.no .yn{color:var(--comm)}
+.q{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:0 0 14px;max-width:60ch}
+.wait{font-weight:600;margin:0 0 14px}
 .fact{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef4ff,#1a2336);font-size:14px}
 .fact strong{color:light-dark(#1240a0,#9db8ff)}
 .result{margin-top:16px}
@@ -209,39 +213,43 @@ const WORKERS=20000,SUP=0.5,LOC=0.68;
 const W={C:0.35,L:0.25,T:0.15,P:0.25};
 const rounds=[
  {year:'2019',title:'The first notices',
-  text:'Air District inspectors start writing up the Fremont paint shop for releasing pollution that was supposed to be captured. Neighbors and the school next door have no idea. How do you handle it?',
+  text:'Air District inspectors start writing up the Fremont paint shop for releasing pollution that was supposed to be captured. Neighbors and the school next door have no idea.',
+  q:'Should the Air District handle this quietly with Tesla?',
   opts:[
-   {side:'econ',label:'Handle it quietly with Tesla',detail:'Work it out behind closed doors. No headlines, no slowdown.',w:{T:8,L:5,C:-10,P:-10},
+   {ans:'yes',side:'econ',label:'Handle it quietly with Tesla',detail:'Work it out behind closed doors. No headlines, no slowdown.',w:{T:8,L:5,C:-10,P:-10},
     res:'Tesla fixes a few things on its own schedule. The plant runs normally, and families next door never hear a word about it.',
     hit:'The paint shop keeps releasing VOCs. In sunlight, VOCs react with nitrogen oxides to form ground level ozone, the main ingredient in smog [7]. Kids are at greatest risk because their lungs are still developing and they play outside more [6].'},
-   {side:'comm',label:'Post the notices and alert neighbors',detail:'Make every violation public so families know what is happening.',w:{T:-6,L:-3,C:8,P:18},cut:2,
+   {ans:'no',side:'comm',label:'Post the notices and alert neighbors',detail:'Make every violation public so families know what is happening.',w:{T:-6,L:-3,C:8,P:18},cut:2,
     res:'The notices go online and parents start asking questions. Tesla gets bad press and has to answer to the public, but now people can actually watch what happens next.'}],
   fact:'Air District records count paint shop violation notices starting in 2019. [1]'},
  {year:'2024',title:'The hearing board',
-  text:'The violations never stopped. By June 2024 the paint shop has over 112 notices since 2019, and the case goes before the Air District Hearing Board. What order do you give?',
+  text:'The violations never stopped. By June 2024 the paint shop has over 112 notices since 2019, and the case goes before the Air District Hearing Board.',
+  q:'Should Tesla get a flexible timeline instead of a hard deadline?',
   opts:[
-   {side:'comm',label:'Set a hard deadline or the paint shop shuts',detail:'Fix it by a set date, or that part of the plant stops.',w:{T:-20,L:-14,C:18,P:6},cut:12,
-    res:'Tesla rushes in new equipment and shuts paint lines for repairs. It is expensive and painful, but the plant now has a real deadline.'},
-   {side:'econ',label:'Give Tesla a flexible timeline',detail:'Fixes happen over time. No shutdown threat.',w:{T:14,L:10,C:-16,P:-2},
+   {ans:'yes',side:'econ',label:'Give Tesla a flexible timeline',detail:'Fixes happen over time. No shutdown threat.',w:{T:14,L:10,C:-16,P:-2},
     res:'Tesla agrees to fix things eventually. Production stays steady, and the notices keep coming.',
-    hit:'Even fairly low ozone levels can cause health effects, and kids with asthma get hit harder [6].'}],
+    hit:'Even fairly low ozone levels can cause health effects, and kids with asthma get hit harder [6].'},
+   {ans:'no',side:'comm',label:'Set a hard deadline or the paint shop shuts',detail:'Fix it by a set date, or that part of the plant stops.',w:{T:-20,L:-14,C:18,P:6},cut:12,
+    res:'Tesla rushes in new equipment and shuts paint lines for repairs. It is expensive and painful, but the plant now has a real deadline.'}],
   fact:'In June 2024 the Air District Hearing Board ordered Tesla to correct ongoing violations after over 112 notices since 2019. [1]'},
  {year:'2024',title:'The backup filter',
-  text:'Most of the violations happened when the paint shop pollution controls broke down or were shut off, and the fumes went straight out. Do you require a backup?',
+  text:'Most of the violations happened when the paint shop pollution controls broke down or were shut off, and the fumes went straight out.',
+  q:'Should painting keep going while the pollution controls are being fixed?',
   opts:[
-   {side:'comm',label:'Require a backup filter',detail:'A carbon filter holds the fumes whenever the main system is down.',w:{T:-12,L:-6,C:14,P:4},cut:6,
-    res:'Tesla installs backup filters and pauses painting while they go in. It costs money and time, but a breakdown no longer means fumes in the air.'},
-   {side:'econ',label:'Allow venting during repairs',detail:'When the system breaks, painting keeps going until it is fixed.',w:{T:10,L:6,C:-14,P:-2},
+   {ans:'yes',side:'econ',label:'Allow venting during repairs',detail:'When the system breaks, painting keeps going until it is fixed.',w:{T:10,L:6,C:-14,P:-2},
     res:'Production never stops for a breakdown. Every repair window becomes a release window.',
-    hit:'Every breakdown sends paint fumes straight out, and those fumes help form ozone, the main ingredient in smog [7].'}],
+    hit:'Every breakdown sends paint fumes straight out, and those fumes help form ozone, the main ingredient in smog [7].'},
+   {ans:'no',side:'comm',label:'Require a backup filter',detail:'A carbon filter holds the fumes whenever the main system is down.',w:{T:-12,L:-6,C:14,P:4},cut:6,
+    res:'Tesla installs backup filters and pauses painting while they go in. It costs money and time, but a breakdown no longer means fumes in the air.'}],
   fact:'The Air District found the paint shop pollution controls kept breaking down, releasing pollution that was supposed to be captured. [1]'},
  {year:'2026',title:'The furnace request',
   text:'Tesla asks to change the emission limits on two aluminum furnaces. Right next door is Bringhurst Elementary: 1,178 students, less than 1,000 feet from the plant, with no air sensor on campus. Parents are packing the meeting.',
+  q:'Should Tesla get the new furnace limits?',
   opts:[
-   {side:'econ',label:'Approve the new limits',detail:'The furnaces run the way Tesla wants. Production grows.',w:{T:18,L:12,C:-20,P:-8},
+   {ans:'yes',side:'econ',label:'Approve the new limits',detail:'The furnaces run the way Tesla wants. Production grows.',w:{T:18,L:12,C:-20,P:-8},
     res:'The new limits go through. Tesla expands output, but the school still has no way to measure what the kids breathe at recess.',
     hit:'About 1 in 10 school aged kids has asthma [8]. At Bringhurst, that could mean around 118 kids most at risk, with no sensor to warn anyone on bad air days.'},
-   {side:'comm',label:'Deny it and put a sensor at the school first',detail:'No change until Bringhurst has real air data.',w:{T:-18,L:-10,C:16,P:20},cut:8,
+   {ans:'no',side:'comm',label:'Deny it and put a sensor at the school first',detail:'No change until Bringhurst has real air data.',w:{T:-18,L:-10,C:16,P:20},cut:8,
     res:'The request is frozen. Tesla has to wait and pay for its own air study, while a sensor goes up at Bringhurst so parents can see the numbers for themselves.'}],
   fact:'Tesla applied to change emission limits on two furnaces next to Bringhurst [4], which had 1,178 students in 2025 to 26. [5]'}
 ];
@@ -296,36 +304,38 @@ function meters(){
 }
 function dots(){return '<div class="dots" aria-hidden="true">'+rounds.map((r,k)=>'<i class="'+(picks[k]?picks[k].side:(k===i?'now':''))+'"></i>').join('')+'</div>';}
 function intro(){
-  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Four moments from 2019 to 2026, based on real events, two choices each, and every choice carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end you get a score and a YES or NO answer to the big question: are the jobs worth the air?</p><label class="tn" for="team">Your name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="First name or a nickname" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your result shows up live on the class board. Use a first name or nickname only.</p>';
+  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Four YES or NO questions from 2019 to 2026, based on real events. After each one, walk to the YES or NO side of the room. Every answer carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end you get a score and your final answer to the big question: are the jobs worth the air?</p><label class="tn" for="team">Your name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="First name or a nickname" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your result shows up live on the class board. Use a first name or nickname only.</p>';
   const inp=document.getElementById('team');
   const go=()=>{
     const name=inp.value.replace(/\s+/g,' ').trim().slice(0,30);
     if(!name){inp.classList.add('need');document.getElementById('tnhint').textContent='Type your name first.';inp.focus();return;}
     TEAM=name;try{localStorage.setItem('fad-team',name);}catch(e){}
-    i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();send('join',{round:0});show();
+    i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();show();
   };
   document.getElementById('start').onclick=go;
   inp.onkeydown=e=>{if(e.key==='Enter')go();};
 }
 function show(){
   answered=false;const r=rounds[i];
-  card.innerHTML=dots()+'<p class="step">Round '+(i+1)+' of '+rounds.length+' · '+esc(r.year)+' · '+esc(TEAM)+'</p><h2>'+esc(r.title)+'</h2><p class="lead">'+esc(r.text)+'</p><div class="opts">'+r.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+esc(o.label)+'</b><span>'+esc(o.detail)+'</span></button>').join('')+'</div><p class="fact"><strong>Real fact:</strong> '+esc(r.fact)+'</p><div class="result" id="res"></div>';
+  card.innerHTML=dots()+'<p class="step">Question '+(i+1)+' of '+rounds.length+' · '+esc(r.year)+' · '+esc(TEAM)+'</p><h2>'+esc(r.title)+'</h2><p class="lead">'+esc(r.text)+'</p><p class="q">'+esc(r.q)+'</p><div class="opts">'+r.opts.map((o,k)=>'<button class="opt '+o.ans+'" data-k="'+k+'"><span class="yn">'+o.ans.toUpperCase()+'</span><b>'+esc(o.label)+'</b><span>'+esc(o.detail)+'</span></button>').join('')+'</div><p class="fact"><strong>Real fact:</strong> '+esc(r.fact)+'</p><div class="result" id="res"></div>';
   card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
   card.querySelector('.opt').focus({preventScroll:true});
 }
 function choose(k){
   if(answered)return;answered=true;
-  const o=rounds[i].opts[k];picks[i]={side:o.side,label:o.label,cut:o.cut||0,k};
+  const o=rounds[i].opts[k];picks[i]={side:o.side,ans:o.ans,label:o.label,cut:o.cut||0,k};
   for(const x in o.w)M[x]=clamp(M[x]+o.w[x]);meters();
-  if(i===1)send('pick',{round:i+1,side:o.side,label:o.label,picks:picks.map(p=>p.side)});
+  if(i<rounds.length-1)send('pick',{round:i+1,side:o.side,label:o.label,picks:picks.map(p=>p.side)});
   card.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.style.opacity=j===k?1:.4;if(j===k)b.style.borderColor=o.side==='econ'?'var(--econ)':'var(--comm)';});
   card.querySelector('.dots').outerHTML=dots();
   const last=i===rounds.length-1;
   const wl='<p class="wts">This choice: Tesla '+sign(o.w.T)+', local economy '+sign(o.w.L)+', kids\' health '+sign(o.w.C)+', public informed '+sign(o.w.P)+'</p>';
   const hit=o.side==='econ'?'<div class="hit health"><b>Health hit for the kids</b>'+esc(o.hit)+'</div>'
     :'<div class="hit money"><b>Economy hit: production drops about '+o.cut+'%</b>The slowdown does not stop at Tesla. Fewer shifts at the plant means less money for parts suppliers and less spending at local shops and restaurants [9][10].'+numsHTML(ripple(o.cut))+'</div>';
-  document.getElementById('res').innerHTML='<p>'+esc(o.res)+'</p>'+wl+hit+'<button class="go" id="next">'+(last?'See your score':'Next decision')+'</button>';
-  const n=document.getElementById('next');n.onclick=()=>{if(last)end();else{i++;show();}};n.focus({preventScroll:true});
+  const yn=o.ans==='yes';
+  document.getElementById('res').innerHTML='<div class="answer '+o.ans+'"><span>'+esc(rounds[i].q)+'</span><strong>You said '+(yn?'YES':'NO')+'</strong><p>Walk to the '+(yn?'YES':'NO')+' side of the room.</p></div><p class="wait">'+(last?'When everyone has moved, tap below to see your score and final answer.':'Wait there for the next question, then tap Next question.')+'</p><p>'+esc(o.res)+'</p>'+wl+hit+'<button class="go" id="next">'+(last?'See your score':'Next question')+'</button>';
+  document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'});
+  const n=document.getElementById('next');n.onclick=()=>{if(last)end();else{i++;show();card.scrollIntoView({behavior:'smooth',block:'start'});}};n.focus({preventScroll:true});
 }
 function end(){
   const c=picks.filter(p=>p.side==='comm').length,eCount=rounds.length-c,cut=picks.reduce((a,p)=>a+p.cut,0);
@@ -336,7 +346,7 @@ function end(){
   const yes=eCount>c||(eCount===c&&M.L>=M.C);
   send('done',{round:rounds.length,score:sc,picks:picks.map(p=>p.side),answer:yes?'yes':'no'});
   const rows=[['Kids\' health','C','var(--comm)'],['Local economy','L','#d9822b'],['Public informed','P','#3b6fd8'],['Tesla','T','var(--econ)']];
-  let body='<div class="answer '+(yes?'yes':'no')+'"><span>Are the jobs worth the air?</span><strong>Your answer: '+(yes?'YES':'NO')+'</strong><p>'+(yes?'Your choices put jobs and the economy first. Go to the YES side of the room for the debate.':'Your choices put the kids and the air first. Go to the NO side of the room for the debate.')+'</p></div>';
+  let body='<div class="answer '+(yes?'yes':'no')+'"><span>Are the jobs worth the air?</span><strong>Your final answer: '+(yes?'YES':'NO')+'</strong><p>You said YES '+eCount+' time'+(eCount===1?'':'s')+' and NO '+c+' time'+(c===1?'':'s')+'. '+(yes?'Your answers put jobs and the economy first. Go to the YES side of the room for the debate.':'Your answers put the kids and the air first. Go to the NO side of the room for the debate.')+'</p></div>';
   body+='<div class="score"><div class="big"><strong>'+sc+'%</strong><span>your score</span></div><div class="parts">'+rows.map(r=>'<div class="prow"><span>'+r[0]+' <em>'+Math.round(W[r[1]]*100)+'% of score</em></span><span>'+M[r[1]]+'</span><div class="bar"><i style="width:'+M[r[1]]+'%;background:'+r[2]+'"></i></div></div>').join('')+'</div></div>';
   body+=whoHTML(M,sc);
   body+='<div class="hit why"><b>Why it is so hard to win</b>Every choice that protects the kids costs jobs, and every choice that protects jobs costs the kids\' health. Right now, neither side is the best answer. What we can do is help everyone understand what is happening to them. That is the public informed meter: posting the notices, demanding public reports and putting an air sensor at Bringhurst so families can see the air for themselves.</div>';
@@ -346,8 +356,8 @@ function end(){
     const lines=['ozone forms when the plant\'s VOCs meet sunlight, and it is the main ingredient in smog [7]','kids face more coughing and sore throats, especially on hot, sunny days [6]','kids with asthma, about 1 in 10 nationally [8] or around 118 at Bringhurst, face more flare ups','long term exposure is linked to worse asthma and may help cause it [6]'];
     body+='<h3 class="sec">What it cost the kids</h3><div class="hit health"><b>'+(eCount>=rounds.length?'Full exposure, no protections':eCount>=rounds.length/2?'Heavy exposure':'Some extra exposure')+'</b><ul style="margin:6px 0 0;padding-left:20px">'+lines.slice(0,Math.min(4,eCount)).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   }else body+='<h3 class="sec">What the kids got</h3><div class="hit health" style="background:light-dark(#e6f5ec,#173024)"><b>Cleaner air and real data</b>Less smog forming near the school, fewer bad air days at recess, and a sensor so parents can check the air themselves.</div>';
-  card.innerHTML='<div class="end"><span class="verdict" style="background:'+h.color+'">'+esc(h.who)+'</span><h2>'+esc(h.title)+'</h2><p class="lead" style="margin-top:12px">'+esc(h.text)+'</p></div>'+body+'<p class="step" style="margin-top:18px">Your decisions · '+esc(TEAM)+'</p><ul class="recap">'+picks.map((p,k)=>'<li class="'+p.side+'"><small>'+esc(rounds[k].title)+'</small>'+esc(p.label)+'</li>').join('')+'</ul><button class="go" id="again">Play again</button>';
-  document.getElementById('again').onclick=()=>{i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();send('join',{round:0});show();};
+  card.innerHTML='<div class="end"><span class="verdict" style="background:'+h.color+'">'+esc(h.who)+'</span><h2>'+esc(h.title)+'</h2><p class="lead" style="margin-top:12px">'+esc(h.text)+'</p></div>'+body+'<p class="step" style="margin-top:18px">Your answers · '+esc(TEAM)+'</p><ul class="recap">'+picks.map((p,k)=>'<li class="'+p.side+'"><small>'+esc(rounds[k].q)+'</small><b>'+p.ans.toUpperCase()+':</b> '+esc(p.label)+'</li>').join('')+'</ul><button class="go" id="again">Play again</button>';
+  document.getElementById('again').onclick=()=>{i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();show();};
   card.scrollIntoView({behavior:'smooth',block:'start'});
 }
 meters();intro();
