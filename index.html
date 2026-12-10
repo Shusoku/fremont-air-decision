@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fremont Air Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a civic choose your path game, serious stakes but playable
+   IDEA: a town hearing board deciding the fate of one Fremont block
+   PICTURE: the plant and Bringhurst Elementary side by side, sky hazes as choices land
+   COLOUR and TYPE: dusk sky blue, steel grey plant, school yellow, smog brown; Archivo Black + Inter
+   LAYOUT: scene on top, two meters, choice card below, recap at the end */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#12141a);--ink:light-dark(#16181d,#eef0f4);--muted:light-dark(#5a5f69,#a4aab5);--card:light-dark(#ffffff,#1c1f27);--line:light-dark(#ddd8cc,#2c303a);--econ:#d6283c;--comm:#1f8a5b;--sky:light-dark(#8fc4ec,#2a3d63);--school:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1100px;margin:0 auto;padding:20px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(26px,4vw,40px)}
+.top p{margin:0;color:var(--muted);font-size:14px}
+.scene{max-width:1100px;margin:14px auto 0;padding:0 max(4vw,16px)}
+.scene svg{display:block;width:100%;height:auto;border-radius:18px;background:var(--sky)}
+#haze{transition:opacity 1.2s ease}
+.puff{animation:rise 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-140px) scale(1.8);opacity:0}}
+</style>
+<header class="top">
+  <h1>Powered by Progress, Choked by Pollution</h1>
+  <p>Six decisions. Two sides. One neighborhood in Fremont.</p>
+</header>
+<div class="scene">
+<svg viewBox="0 0 800 330" role="img" aria-label="The Tesla Fremont plant on the left and Bringhurst Elementary on the right, under a sky that hazes over as pollution rises">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8e0"/><stop offset="1" stop-color="#cfe6f7"/></linearGradient>
+    <linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5a43"/><stop offset="1" stop-color="#a68b62"/></linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae5a"/><stop offset="1" stop-color="#4f7d3a"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset="1" stop-color="#b9c0c8"/></linearGradient>
+    <g id="kid"><circle cx="0" cy="-22" r="6" fill="#6b4a32"/><rect x="-5" y="-16" width="10" height="14" rx="4" fill="#3b7dd8"/><rect x="-5" y="-3" width="4" height="9" fill="#2b2f3a"/><rect x="1" y="-3" width="4" height="9" fill="#2b2f3a"/></g>
+  </defs>
+  <rect width="800" height="330" fill="url(#sk)"/>
+  <circle cx="690" cy="62" r="30" fill="#ffe08a"/>
+  <path d="M0 230 Q120 190 240 214 T500 206 T800 216 V330 H0Z" fill="#9cbfa0" opacity=".6"/>
+  <rect y="240" width="800" height="90" fill="url(#gr)"/>
+  <rect y="262" width="800" height="16" fill="#5d6168"/>
+  <path d="M0 270 H800" stroke="#f5d76e" stroke-width="2" stroke-dasharray="18 14"/>
+
+  <!-- smoke -->
+  <g id="smoke" fill="#8d8478">
+    <circle class="puff" cx="118" cy="70" r="16" style="animation-delay:0s"/>
+    <circle class="puff" cx="124" cy="70" r="14" style="animation-delay:1.5s"/>
+    <circle class="puff" cx="114" cy="70" r="18" style="animation-delay:3s"/>
+    <circle class="puff" cx="120" cy="70" r="15" style="animation-delay:4.5s"/>
+    <circle class="puff" cx="198" cy="90" r="14" style="animation-delay:.7s"/>
+    <circle class="puff" cx="204" cy="90" r="16" style="animation-delay:2.2s"/>
+    <circle class="puff" cx="194" cy="90" r="13" style="animation-delay:3.7s"/>
+    <circle class="puff" cx="200" cy="90" r="17" style="animation-delay:5.2s"/>
+  </g>
+
+  <!-- plant -->
+  <rect x="104" y="72" width="30" height="120" fill="#6e747c"/><rect x="104" y="72" width="30" height="8" fill="#d6283c"/>
+  <rect x="184" y="92" width="30" height="100" fill="#6e747c"/><rect x="184" y="92" width="30" height="8" fill="#d6283c"/>
+  <path d="M30 252 V160 L80 140 V160 L130 140 V160 L180 140 V160 L230 140 V160 L280 140 V160 L330 140 V252Z" fill="url(#wall)"/>
+  <path d="M30 160 L80 140 V160 L130 140 V160 L180 140 V160 L230 140 V160 L280 140 V160 L330 140" fill="none" stroke="#8b929b" stroke-width="3"/>
+  <rect x="30" y="246" width="300" height="6" fill="#8b929b"/>
+  <g fill="#4a5059"><rect x="50" y="180" width="40" height="22" rx="2"/><rect x="110" y="180" width="40" height="22" rx="2"/><rect x="170" y="180" width="40" height="22" rx="2"/><rect x="230" y="180" width="40" height="22" rx="2"/></g>
+  <rect x="285" y="200" width="34" height="46" fill="#3a3f47"/>
+  <text x="180" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#2b2f36">Tesla Fremont plant</text>
+
+  <!-- distance -->
+  <path d="M345 300 H585" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M345 293 V307 M585 293 V307" stroke="#fff" stroke-width="2"/>
+  <rect x="398" y="288" width="134" height="24" rx="12" fill="#16181d" opacity=".8"/>
+  <text x="465" y="305" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#fff">under 1,000 ft</text>
+
+  <!-- school -->
+  <rect x="600" y="170" width="170" height="82" fill="#f2b632"/>
+  <path d="M590 172 L685 128 L780 172Z" fill="#b5462e"/>
+  <rect x="670" y="208" width="30" height="44" fill="#7a3a22"/>
+  <g fill="#fff4d0" stroke="#7a3a22" stroke-width="2"><rect x="615" y="188" width="34" height="24"/><rect x="721" y="188" width="34" height="24"/></g>
+  <rect x="684" y="98" width="3" height="34" fill="#555"/><path d="M687 100 H712 L706 108 L712 116 H687Z" fill="#1f8a5b"/>
+  <text x="685" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#4a2414">Bringhurst Elementary</text>
+  <!-- playground -->
+  <path d="M480 252 L500 200 L520 252 M560 252 L540 200 L520 252 M500 200 H540" stroke="#3a3f47" stroke-width="4" fill="none"/>
+  <path d="M512 200 V232 M528 200 V232" stroke="#3a3f47" stroke-width="1.5"/><rect x="508" y="232" width="24" height="4" fill="#d6283c"/>
+  <use href="#kid" x="455" y="252"/><use href="#kid" x="580" y="252"/><use href="#kid" x="520" y="232"/>
+
+  <rect id="haze" width="800" height="330" fill="url(#hz)" opacity=".2" pointer-events="none"/>
+</svg>
+</div>
+
+<style>
+.meters{max-width:1100px;margin:16px auto 0;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#mP i{background:#3b6fd8}
+.wts{font-size:14px;font-weight:600;color:var(--muted);margin:-6px 0 12px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin:20px 0 14px;padding:18px;border-radius:16px;background:var(--bg)}
+.big strong{display:block;font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(48px,9vw,80px);line-height:1}
+.big span{color:var(--muted);font-weight:700}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;font-weight:700;margin-bottom:8px}
+.prow em{font-style:normal;color:var(--muted);font-weight:400}
+.prow .bar{grid-column:1/-1;margin-top:2px;height:10px}
+.hit.why{background:light-dark(#e9efff,#1a2336)}
+@media(max-width:900px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr)}}
+#mL i{background:#d9822b}
+.hit{margin:0 0 14px;padding:12px 14px;border-radius:12px;font-size:15px;max-width:72ch}
+.hit b{display:block;margin-bottom:2px}
+.hit.health{background:light-dark(#fdecea,#3a1d1f)}.hit.money{background:light-dark(#fff3e2,#3a2a17)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px}
+.nums div{background:var(--card);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.nums strong{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sec{margin:18px 0 6px;font-size:20px}
+@media(max-width:600px){.nums{grid-template-columns:minmax(0,1fr)}}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.meter .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.meter .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:14px;border-radius:7px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;transition:width .8s ease}
+#mE i{background:var(--econ)}#mC i{background:var(--comm)}
+.meter small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+@media(max-width:600px){.meters{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="meters" aria-live="polite">
+  <div class="meter" id="mE"><div class="row"><span>Tesla</span><span class="v">50</span></div><div class="bar"><i style="width:50%"></i></div><small>Production and profit</small></div>
+  <div class="meter" id="mL"><div class="row"><span>Local economy</span><span class="v">50</span></div><div class="bar"><i style="width:50%"></i></div><small>Workers, suppliers, shops</small></div>
+  <div class="meter" id="mC"><div class="row"><span>Kids' health</span><span class="v">50</span></div><div class="bar"><i style="width:50%"></i></div><small>Clean air at home and school</small></div>
+  <div class="meter" id="mP"><div class="row"><span>Public informed</span><span class="v">50</span></div><div class="bar"><i style="width:50%"></i></div><small>Do families know what they breathe?</small></div>
+</section>
+
+<style>
+.play{max-width:1100px;margin:16px auto 0;padding:0 max(4vw,16px) 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.step{color:var(--muted);font-weight:700;font-size:14px;margin:0 0 6px}
+.card h2{font-size:clamp(24px,3.4vw,36px);margin-bottom:10px}
+.card p.lead{margin:0 0 18px;max-width:68ch;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;min-height:44px;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--ink);transform:translateY(-2px)}
+.opt b{display:block;font-size:17px;margin-bottom:4px}
+.opt span{color:var(--muted);font-size:15px}
+.fact{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef4ff,#1a2336);font-size:14px}
+.fact strong{color:light-dark(#1240a0,#9db8ff)}
+.result{margin-top:16px}
+.result p{margin:0 0 14px;max-width:68ch}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 22px;font-weight:700;min-height:44px}
+.dots{display:flex;gap:8px;margin-bottom:14px}
+.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.econ{background:var(--econ)}.dots i.comm{background:var(--comm)}.dots i.now{background:var(--ink)}
+.end h2{font-size:clamp(30px,5vw,52px)}
+.verdict{display:inline-block;padding:6px 14px;border-radius:999px;color:#fff;font-weight:700;margin-bottom:12px}
+.recap{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.recap li{border-left:6px solid var(--line);padding:6px 0 6px 12px}
+.recap li.econ{border-color:var(--econ)}.recap li.comm{border-color:var(--comm)}
+.recap small{display:block;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin:14px 0 0}
+.tn{display:block;font-weight:700;margin:0 0 6px}
+.tnrow{display:flex;flex-wrap:wrap;gap:10px}
+.tnrow input{flex:1 1 220px;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.tnrow input:focus-visible{outline:3px solid var(--school);outline-offset:2px}
+.tnrow input.need{border-color:var(--econ)}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="play"><div class="card" id="card"></div></main>
+
+<style>
+.src{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--muted)}
+.src h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+.src ol{padding-left:22px;margin:0}
+.src a{color:inherit;overflow-wrap:anywhere}
+</style>
+<footer class="src">
+  <h3>Sources behind the facts</h3>
+  <ol>
+    <li><a href="https://www.baaqmd.gov/News-and-Events/Page-Resources/2024-News/062524-Tesla-AQ-Violations">Bay Area Air Quality Mgmt. District, Hearing Board orders Tesla to correct ongoing air quality violations, Jun. 25, 2024</a></li>
+    <li><a href="https://www.baaqmd.gov/~/media/files/communications-and-outreach/publications/news-releases/2021/settle_tesla_210507_2021_007-pdf.pdf">Bay Area Air Quality Mgmt. District, Air District settles air quality violations with Tesla, Inc., May 7, 2021</a></li>
+    <li><a href="https://patch.com/california/fremont/violation-notices-keep-racking-fremont-tesla-facility-report">Patch, Violation notices keep racking up at Fremont Tesla facility, Jun. 2026</a></li>
+    <li><a href="https://thenextweb.com/news/tesla-fremont-emissions-school-parents-sfgate">The Next Web, Parents near Tesla's Fremont plant question emissions plan, Oct. 11, 2026</a></li>
+    <li><a href="https://www.cde.ca.gov/sdprofile/details.aspx?cds=01611760138982">California Dept. of Education, School Profile: Lila Bringhurst Elementary</a></li>
+    <li><a href="https://epa.gov/ozone-pollution/health-effects-ozone-pollution">U.S. EPA, Health Effects of Ozone Pollution</a></li>
+    <li><a href="https://www.epa.gov/ground-level-ozone-pollution/ground-level-ozone-basics">U.S. EPA, Ground-level Ozone Basics</a></li>
+    <li><a href="https://epa.gov/ozone-pollution-and-your-patients-health/health-effects-ozone-patients-asthma-and-other-chronic">U.S. EPA, Health Effects of Ozone in Patients with Asthma</a></li>
+    <li><a href="https://www.tesla.com/en_th/blog/teslas-california-footprint">Tesla, Tesla's California Footprint (IHS Markit study paid for by Tesla), Jan. 3, 2023</a></li>
+    <li><a href="https://www.webpronews.com/teslas-fremont-pivot-robots-over-sedans-hiring-ahead">WebProNews, Tesla's Fremont Pivot: Robots Over Sedans, Hiring Ahead, Jan. 2026</a></li>
+    <li><a href="https://www.fremont.gov/Home/Components/News/News/1643/1067">City of Fremont, Fremont Tesla Factory Chosen as Location for Optimus Manufacturing Line, Jan. 28, 2026</a></li>
+  </ol>
+  <p class="note">The facts in each round are real. The choices, weights, score, endings and ripple numbers are a simulation. The score weighs kids' health 35%, local economy 25%, public informed 25% and Tesla 15%. For the ripple numbers, the game scales the plant's 20,000+ workers by each production cut, then applies Tesla's own job multiplier (50 supplier jobs and 68 local jobs for every 100 Tesla jobs). The "about 118 kids" figure applies the national 1 in 10 asthma rate to Bringhurst's enrollment; it is not measured school data.</p>
+</footer>
+
+<script>
+{
+const WORKERS=20000,SUP=0.5,LOC=0.68;
+const W={C:0.35,L:0.25,T:0.15,P:0.25};
+const rounds=[
+ {year:'Round 1 of 6 · 2019',title:'The first notices',
+  text:'Air District inspectors start writing up the Fremont paint shop for releasing pollution that was supposed to be captured. Neighbors and the school next door have no idea. How do you handle it?',
+  opts:[
+   {side:'econ',label:'Handle it quietly with Tesla',detail:'Work it out behind closed doors. No headlines, no slowdown.',w:{T:8,L:5,C:-10,P:-10},
+    res:'Tesla fixes a few things on its own schedule. The plant runs normally, and families next door never hear a word about it.',
+    hit:'The paint shop keeps releasing VOCs. In sunlight, VOCs react with nitrogen oxides to form ground level ozone, the main ingredient in smog [7]. Kids are at greatest risk because their lungs are still developing and they play outside more [6].'},
+   {side:'comm',label:'Post the notices and alert neighbors',detail:'Make every violation public so families know what is happening.',w:{T:-6,L:-3,C:8,P:18},cut:2,
+    res:'The notices go online and parents start asking questions. Tesla gets bad press and has to answer to the public, but now people can actually watch what happens next.'}],
+  fact:'Air District records count paint shop violation notices starting in 2019. [1]'},
+ {year:'Round 2 of 6 · 2021',title:'The first settlement',
+  text:'Tesla has been written up 33 times. It offers a deal: pay a penalty, fund a solar project, and close the case. You sit on the board that decides.',
+  opts:[
+   {side:'econ',label:'Take the deal and move on',detail:'Quick and cheap. The plant keeps building cars at full speed.',w:{T:12,L:8,C:-12,P:-4},
+    res:'The case closes. Tesla barely feels a $1 million penalty, and the paint shop keeps running the way it was.',
+    hit:'More ozone means more coughing and sore, scratchy throats for kids on the playground [6].'},
+   {side:'comm',label:'Reject it and demand real monitoring',detail:'No signature until the paint shop gets stricter checks.',w:{T:-12,L:-6,C:12,P:10},cut:5,
+    res:'Tesla has to pay for monitoring and fixes before the case can close. Costs go up, but the neighborhood finally gets eyes on the paint shop.'}],
+  fact:'In 2021 the Air District settled 33 violation notices with Tesla for a $1 million penalty plus a solar project. [2]'},
+ {year:'Round 3 of 6 · 2024',title:'The hearing board',
+  text:'The violations never stopped. By June 2024 the paint shop has over 112 notices since 2019, and the case goes before the Air District Hearing Board. What order do you give?',
+  opts:[
+   {side:'comm',label:'Set a hard deadline or the paint shop shuts',detail:'Fix it by a set date, or that part of the plant stops.',w:{T:-20,L:-14,C:18,P:6},cut:12,
+    res:'Tesla rushes in new equipment and shuts paint lines for repairs. It is expensive and painful, but the plant now has a real deadline.'},
+   {side:'econ',label:'Give Tesla a flexible timeline',detail:'Fixes happen over time. No shutdown threat.',w:{T:14,L:10,C:-16,P:-2},
+    res:'Tesla agrees to fix things eventually. Production stays steady, and the notices keep coming.',
+    hit:'Even fairly low ozone levels can cause health effects, and kids with asthma get hit harder [6].'}],
+  fact:'In June 2024 the Air District Hearing Board ordered Tesla to correct ongoing violations after over 112 notices since 2019. [1]'},
+ {year:'Round 4 of 6 · 2026',title:'The notices keep stacking up',
+  text:'It is happening again. Between January and early June 2026, the plant gets 45 more violation notices. The fix would slow production for months.',
+  opts:[
+   {side:'econ',label:'Keep the line moving and fix it on the go',detail:'Protect production and paychecks. Repairs happen around the schedule.',w:{T:16,L:12,C:-14,P:0},
+    res:'Cars keep rolling and paychecks stay steady. The repairs drag on in the background.',
+    hit:'Ozone builds up most on hot, sunny days [6], exactly when kids are outside at recess.'},
+   {side:'comm',label:'Slow the paint shop until it is fixed',detail:'Fewer cars roll out until the emissions are under control.',w:{T:-16,L:-12,C:14,P:4},cut:15,
+    res:'The paint line runs at reduced speed while new controls go in. Overtime shrinks, and the notices finally start to drop.'}],
+  fact:'Reports counted 45 violation notices at the plant in 2026 by June 5. [3]'},
+ {year:'Round 5 of 6 · 2026',title:'The new robot line',
+  text:'Tesla picks Fremont for its new Optimus robot line and plans to keep building Model 3 and Model Y there. The city is thrilled about the jobs. Do you attach any conditions?',
+  opts:[
+   {side:'econ',label:'Fast track it with no strings',detail:'Approve quickly so the jobs and investment land in Fremont.',w:{T:20,L:16,C:-8,P:-6},
+    res:'The new line moves in fast and hiring picks up. Nobody is required to report what the extra activity means for the air next door.',
+    hit:'More work at the plant with no new limits and no public reporting means families have no way to know if the air near Bringhurst is getting better or worse.'},
+   {side:'comm',label:'Approve it only with emission cuts and public reports',detail:'Yes to the jobs, but Tesla has to cut pollution and publish its numbers.',w:{T:-8,L:-6,C:8,P:14},cut:4,
+    res:'The robot line still comes, just slower. Tesla grumbles about the paperwork, but the public gets regular reports on what the plant puts in the air.'}],
+  fact:'In January 2026 the City of Fremont said Tesla chose the factory for its Optimus line and will keep building Model 3 and Model Y there. [11]'},
+ {year:'Round 6 of 6 · 2026',title:'The furnace request',
+  text:'Tesla asks to change the emission limits on two aluminum furnaces. Right next door is Bringhurst Elementary: 1,178 students, less than 1,000 feet from the plant, with no air sensor on campus. Parents are packing the meeting.',
+  opts:[
+   {side:'econ',label:'Approve the new limits',detail:'The furnaces run the way Tesla wants. Production grows.',w:{T:18,L:12,C:-20,P:-8},
+    res:'The new limits go through. Tesla expands output, but the school still has no way to measure what the kids breathe at recess.',
+    hit:'About 1 in 10 school aged kids has asthma [8]. At Bringhurst, that could mean around 118 kids most at risk, with no sensor to warn anyone on bad air days.'},
+   {side:'comm',label:'Deny it and put a sensor at the school first',detail:'No change until Bringhurst has real air data.',w:{T:-18,L:-10,C:16,P:20},cut:8,
+    res:'The request is frozen. Tesla has to wait and pay for its own air study, while a sensor goes up at Bringhurst so parents can see the numbers for themselves.'}],
+  fact:'Tesla applied to change emission limits on two furnaces next to Bringhurst [4], which had 1,178 students in 2025 to 26. [5]'}
+];
+const fmt=n=>n.toLocaleString('en-US');
+const clamp=v=>Math.max(0,Math.min(100,v));
+function ripple(cut){const p=Math.round(WORKERS*cut/100);return{p,s:Math.round(p*SUP),l:Math.round(p*LOC)};}
+function numsHTML(r){return '<div class="nums"><div><strong>'+fmt(r.p)+'</strong>plant jobs worth of hours</div><div><strong>'+fmt(r.s)+'</strong>supplier jobs feel it</div><div><strong>'+fmt(r.l)+'</strong>local shop and restaurant jobs feel it</div></div>';}
+const scoreOf=m=>Math.round(W.C*m.C+W.L*m.L+W.T*m.T+W.P*m.P);
+let i=0,M={T:50,L:50,C:50,P:50},picks=[],answered=false;
+const card=document.getElementById('card'),haze=document.getElementById('haze'),smoke=document.getElementById('smoke');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sign=v=>(v>0?'+':'')+v;
+
+/* Live class board: every team's moves go to a shared channel that board.html listens to. */
+const qs=new URLSearchParams(location.search);
+const ROOM=((qs.get('room')||'app301').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40))||'app301';
+const CHANNEL='https://ntfy.sh/fremont-air-decision-'+ROOM;
+const PID=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+let TEAM='';
+try{TEAM=localStorage.getItem('fad-team')||'';}catch(e){}
+function send(type,extra){
+  if(!TEAM)return;
+  const msg=Object.assign({v:1,type:type,id:PID,team:TEAM,M:{T:M.T,L:M.L,C:M.C,P:M.P}},extra||{});
+  try{fetch(CHANNEL,{method:'POST',body:JSON.stringify(msg),keepalive:true}).catch(()=>{});}catch(e){}
+}
+
+function meters(){
+  for(const [id,k] of [['mE','T'],['mL','L'],['mC','C'],['mP','P']]){const m=document.getElementById(id);m.querySelector('.v').textContent=M[k];m.querySelector('.bar i').style.width=M[k]+'%';}
+  haze.setAttribute('opacity',(0.08+(100-M.C)/100*0.75).toFixed(2));
+  smoke.setAttribute('opacity',(0.25+(100-M.C)/100*0.9).toFixed(2));
+}
+function dots(){return '<div class="dots" aria-hidden="true">'+rounds.map((r,k)=>'<i class="'+(picks[k]?picks[k].side:(k===i?'now':''))+'"></i>').join('')+'</div>';}
+function intro(){
+  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Six real moments from 2019 to 2026, two choices each, and every choice carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end you get a score. Try to hit 100%.</p><label class="tn" for="team">Your team name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="For example, Team Bringhurst" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your team shows up live on the class board.</p>';
+  const inp=document.getElementById('team');
+  const go=()=>{
+    const name=inp.value.replace(/\s+/g,' ').trim().slice(0,30);
+    if(!name){inp.classList.add('need');document.getElementById('tnhint').textContent='Type a team name first.';inp.focus();return;}
+    TEAM=name;try{localStorage.setItem('fad-team',name);}catch(e){}
+    i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();send('join',{round:0});show();
+  };
+  document.getElementById('start').onclick=go;
+  inp.onkeydown=e=>{if(e.key==='Enter')go();};
+}
+function show(){
+  answered=false;const r=rounds[i];
+  card.innerHTML=dots()+'<p class="step">'+esc(r.year)+' · '+esc(TEAM)+'</p><h2>'+esc(r.title)+'</h2><p class="lead">'+esc(r.text)+'</p><div class="opts">'+r.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+esc(o.label)+'</b><span>'+esc(o.detail)+'</span></button>').join('')+'</div><p class="fact"><strong>Real fact:</strong> '+esc(r.fact)+'</p><div class="result" id="res"></div>';
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+  card.querySelector('.opt').focus({preventScroll:true});
+}
+function choose(k){
+  if(answered)return;answered=true;
+  const o=rounds[i].opts[k];picks[i]={side:o.side,label:o.label,cut:o.cut||0,k};
+  for(const x in o.w)M[x]=clamp(M[x]+o.w[x]);meters();
+  send('pick',{round:i+1,side:o.side,label:o.label,picks:picks.map(p=>p.side)});
+  card.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.style.opacity=j===k?1:.4;if(j===k)b.style.borderColor=o.side==='econ'?'var(--econ)':'var(--comm)';});
+  card.querySelector('.dots').outerHTML=dots();
+  const last=i===rounds.length-1;
+  const wl='<p class="wts">This choice: Tesla '+sign(o.w.T)+', local economy '+sign(o.w.L)+', kids\' health '+sign(o.w.C)+', public informed '+sign(o.w.P)+'</p>';
+  const hit=o.side==='econ'?'<div class="hit health"><b>Health hit for the kids</b>'+esc(o.hit)+'</div>'
+    :'<div class="hit money"><b>Economy hit: production drops about '+o.cut+'%</b>The slowdown does not stop at Tesla. Fewer shifts at the plant means less money for parts suppliers and less spending at local shops and restaurants [9][10].'+numsHTML(ripple(o.cut))+'</div>';
+  document.getElementById('res').innerHTML='<p>'+esc(o.res)+'</p>'+wl+hit+'<button class="go" id="next">'+(last?'See your score':'Next decision')+'</button>';
+  const n=document.getElementById('next');n.onclick=()=>{if(last)end();else{i++;show();}};n.focus({preventScroll:true});
+}
+function end(){
+  const c=picks.filter(p=>p.side==='comm').length,eCount=6-c,cut=picks.reduce((a,p)=>a+p.cut,0);
+  const kidsWin=M.C>M.L||(M.C===M.L&&c>=3),gap=Math.abs(M.C-M.L),full=gap>=40;
+  const h=kidsWin?{who:'Tesla and the economy suffer',color:'var(--econ)',title:full?'Tesla pays the full price':'Tesla takes the hit',text:full?'You sided with the kids almost every time. The sky over Bringhurst clears and families can see real air data. But Tesla eats the cost of new controls, shutdowns and delays, and that pain spreads to the workers, suppliers and shops that depend on the plant.':'The weight of your choices tipped toward the kids. The air is cleaner than it would have been, but not perfect. Tesla is spending money and losing output, and workers and local businesses feel the slowdown.'}
+    :{who:'The kids and community suffer',color:'var(--comm)',title:full?'The kids pay the full price':'The neighborhood pays',text:full?'You sided with Tesla almost every time. Production booms, over 20,000 plant jobs stay safe [10] and the local economy wins. But the children at Bringhurst carry the cost: more smog over the playground, no air data, and parents with no proof to fight back with.':'The weight of your choices tipped toward the plant. Jobs stay strong, suppliers stay busy and local shops keep their customers. But the haze hangs over Bringhurst, and families next door are left guessing about the air.'};
+  const sc=scoreOf(M);
+  send('done',{round:6,score:sc,picks:picks.map(p=>p.side)});
+  const rows=[['Kids\' health','C','var(--comm)'],['Local economy','L','#d9822b'],['Public informed','P','#3b6fd8'],['Tesla','T','var(--econ)']];
+  let body='<div class="score"><div class="big"><strong>'+sc+'%</strong><span>your score</span></div><div class="parts">'+rows.map(r=>'<div class="prow"><span>'+r[0]+' <em>'+Math.round(W[r[1]]*100)+'% of score</em></span><span>'+M[r[1]]+'</span><div class="bar"><i style="width:'+M[r[1]]+'%;background:'+r[2]+'"></i></div></div>').join('')+'</div></div>';
+  body+='<div class="hit why"><b>Why it is so hard to win</b>Every choice that protects the kids costs jobs, and every choice that protects jobs costs the kids\' health. Right now, neither side is the best answer. What we can do is help everyone understand what is happening to them. That is the public informed meter: posting the notices, demanding public reports and putting an air sensor at Bringhurst so families can see the air for themselves.</div>';
+  if(cut>0)body+='<h3 class="sec">What it cost the economy</h3><div class="hit money"><b>Total production cut: about '+cut+'%</b>Simulated using the plant\'s workforce and Tesla\'s own job multiplier [9][10].'+numsHTML(ripple(cut))+'</div>';
+  else body+='<h3 class="sec">What the economy got</h3><div class="hit money"><b>No production cuts</b>Every shift, supplier order and paycheck tied to the plant stays in place. Tesla says each 100 of its jobs support 50 more in its supply chain and 68 more through local spending [9].</div>';
+  if(eCount>0){
+    const lines=['ozone forms when the plant\'s VOCs meet sunlight, and it is the main ingredient in smog [7]','kids face more coughing and sore throats, especially on hot, sunny days [6]','kids with asthma, about 1 in 10 nationally [8] or around 118 at Bringhurst, face more flare ups','long term exposure is linked to worse asthma and may help cause it [6]'];
+    body+='<h3 class="sec">What it cost the kids</h3><div class="hit health"><b>'+(eCount>=5?'Full exposure, no protections':eCount>=3?'Heavy exposure':'Some extra exposure')+'</b><ul style="margin:6px 0 0;padding-left:20px">'+lines.slice(0,Math.min(4,eCount)).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  }else body+='<h3 class="sec">What the kids got</h3><div class="hit health" style="background:light-dark(#e6f5ec,#173024)"><b>Cleaner air and real data</b>Less smog forming near the school, fewer bad air days at recess, and a sensor so parents can check the air themselves.</div>';
+  card.innerHTML='<div class="end"><span class="verdict" style="background:'+h.color+'">'+esc(h.who)+'</span><h2>'+esc(h.title)+'</h2><p class="lead" style="margin-top:12px">'+esc(h.text)+'</p></div>'+body+'<p class="step" style="margin-top:18px">Your decisions · '+esc(TEAM)+'</p><ul class="recap">'+picks.map((p,k)=>'<li class="'+p.side+'"><small>'+esc(rounds[k].title)+'</small>'+esc(p.label)+'</li>').join('')+'</ul><button class="go" id="again">Play again</button>';
+  document.getElementById('again').onclick=()=>{i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();send('join',{round:0});show();};
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+meters();intro();
+}
+</script>
+</body>
+</html>
