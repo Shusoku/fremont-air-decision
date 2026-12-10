@@ -36,7 +36,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 </style>
 <header class="top">
   <h1>Powered by Progress, Choked by Pollution</h1>
-  <p>Six decisions. Two sides. One neighborhood in Fremont.</p>
+  <p>Ten decisions. Two sides. One neighborhood in Fremont.</p>
 </header>
 <div class="scene">
 <svg viewBox="0 0 800 330" role="img" aria-label="The Tesla Fremont plant on the left and Bringhurst Elementary on the right, under a sky that hazes over as pollution rises">
@@ -198,6 +198,9 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
     <li><a href="https://www.tesla.com/en_th/blog/teslas-california-footprint">Tesla, Tesla's California Footprint (IHS Markit study paid for by Tesla), Jan. 3, 2023</a></li>
     <li><a href="https://www.webpronews.com/teslas-fremont-pivot-robots-over-sedans-hiring-ahead">WebProNews, Tesla's Fremont Pivot: Robots Over Sedans, Hiring Ahead, Jan. 2026</a></li>
     <li><a href="https://www.fremont.gov/Home/Components/News/News/1643/1067">City of Fremont, Fremont Tesla Factory Chosen as Location for Optimus Manufacturing Line, Jan. 28, 2026</a></li>
+    <li><a href="https://s3.documentcloud.org/documents/24780613/20240626-stipulated-order-for-abatement-pdf.pdf">Bay Area Air Quality Mgmt. District Hearing Board, Stipulated Order for Abatement, Tesla, Inc., Jun. 2024</a></li>
+    <li><a href="https://ophelia.sdsu.edu:8443/ford/01-24-2009/microsites/sustainability-report-2007-08/environment-facilities-emissions.html">Ford Motor Company, Sustainability Report 2007/08: Fumes to Fuel at Dearborn Truck Plant</a></li>
+    <li><a href="https://www.cbsnews.com/sanfrancisco/news/tesla-air-pollution-violations-fremont-baaqmd-regulators-abatement-order">CBS News Bay Area, Air quality regulators accuse Tesla of repeated pollution violations at Fremont plant, 2024</a></li>
   </ol>
   <p class="note">The facts in each round are real. The choices, weights, score, endings and ripple numbers are a simulation. The score weighs kids' health 35%, local economy 25%, public informed 25% and Tesla 15%. For the ripple numbers, the game scales the plant's 20,000+ workers by each production cut, then applies Tesla's own job multiplier (50 supplier jobs and 68 local jobs for every 100 Tesla jobs). The "about 118 kids" figure applies the national 1 in 10 asthma rate to Bringhurst's enrollment; it is not measured school data.</p>
 </footer>
@@ -207,7 +210,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 const WORKERS=20000,SUP=0.5,LOC=0.68;
 const W={C:0.35,L:0.25,T:0.15,P:0.25};
 const rounds=[
- {year:'Round 1 of 6 · 2019',title:'The first notices',
+ {year:'2019',title:'The first notices',
   text:'Air District inspectors start writing up the Fremont paint shop for releasing pollution that was supposed to be captured. Neighbors and the school next door have no idea. How do you handle it?',
   opts:[
    {side:'econ',label:'Handle it quietly with Tesla',detail:'Work it out behind closed doors. No headlines, no slowdown.',w:{T:8,L:5,C:-10,P:-10},
@@ -216,7 +219,7 @@ const rounds=[
    {side:'comm',label:'Post the notices and alert neighbors',detail:'Make every violation public so families know what is happening.',w:{T:-6,L:-3,C:8,P:18},cut:2,
     res:'The notices go online and parents start asking questions. Tesla gets bad press and has to answer to the public, but now people can actually watch what happens next.'}],
   fact:'Air District records count paint shop violation notices starting in 2019. [1]'},
- {year:'Round 2 of 6 · 2021',title:'The first settlement',
+ {year:'2021',title:'The first settlement',
   text:'Tesla has been written up 33 times. It offers a deal: pay a penalty, fund a solar project, and close the case. You sit on the board that decides.',
   opts:[
    {side:'econ',label:'Take the deal and move on',detail:'Quick and cheap. The plant keeps building cars at full speed.',w:{T:12,L:8,C:-12,P:-4},
@@ -225,7 +228,16 @@ const rounds=[
    {side:'comm',label:'Reject it and demand real monitoring',detail:'No signature until the paint shop gets stricter checks.',w:{T:-12,L:-6,C:12,P:10},cut:5,
     res:'Tesla has to pay for monitoring and fixes before the case can close. Costs go up, but the neighborhood finally gets eyes on the paint shop.'}],
   fact:'In 2021 the Air District settled 33 violation notices with Tesla for a $1 million penalty plus a solar project. [2]'},
- {year:'Round 3 of 6 · 2024',title:'The hearing board',
+ {year:'2024',title:'How big is the fine?',
+  text:'The Air District says a single violation can mean hundreds of pounds of unfiltered pollution. You decide how Tesla gets fined from now on.',
+  opts:[
+   {side:'comm',label:'Fine by the pound',detail:'The more pollution that gets out, the more Tesla pays.',w:{T:-10,L:-4,C:8,P:6},cut:3,
+    res:'Every release now costs real money, so Tesla starts treating breakdowns as an emergency. The extra costs trim production a little.'},
+   {side:'econ',label:'Keep the usual penalties',detail:'Fines stay small and predictable. Business as usual.',w:{T:8,L:4,C:-8,P:-4},
+    res:'The fines stay small enough to be a cost of doing business. Nothing about the paint shop changes.',
+    hit:'Small fines barely change anything, so the paint shop keeps releasing the chemicals that form ozone, the main ingredient in smog [7].'}],
+  fact:'News reports said each violation could involve as much as 750 pounds of unfiltered air pollution. [14]'},
+ {year:'2024',title:'The hearing board',
   text:'The violations never stopped. By June 2024 the paint shop has over 112 notices since 2019, and the case goes before the Air District Hearing Board. What order do you give?',
   opts:[
    {side:'comm',label:'Set a hard deadline or the paint shop shuts',detail:'Fix it by a set date, or that part of the plant stops.',w:{T:-20,L:-14,C:18,P:6},cut:12,
@@ -234,7 +246,25 @@ const rounds=[
     res:'Tesla agrees to fix things eventually. Production stays steady, and the notices keep coming.',
     hit:'Even fairly low ozone levels can cause health effects, and kids with asthma get hit harder [6].'}],
   fact:'In June 2024 the Air District Hearing Board ordered Tesla to correct ongoing violations after over 112 notices since 2019. [1]'},
- {year:'Round 4 of 6 · 2026',title:'The notices keep stacking up',
+ {year:'2024',title:'The 10 day report',
+  text:'The new order makes Tesla report every time it bypasses its pollution controls. The reports go to the Air District within 10 days. Who else gets to see them?',
+  opts:[
+   {side:'econ',label:'Keep reports between Tesla and the Air District',detail:'Regulators see them. The public does not.',w:{T:6,L:2,C:-6,P:-12},
+    res:'The reports pile up in a government inbox. Tesla avoids bad headlines, and families next door still have no idea when a bypass happens.',
+    hit:'Families near Bringhurst only learn about bypasses months later, if ever, so they cannot keep kids inside on a bad day.'},
+   {side:'comm',label:'Post every report publicly',detail:'Anyone can see when and how long the controls were off.',w:{T:-4,L:-2,C:4,P:16},cut:1,
+    res:'Every bypass shows up online. Tesla gets more pressure from neighbors, and parents finally know when to worry.'}],
+  fact:'The 2024 abatement order makes Tesla report each bypass of its pollution controls to the Air District within 10 days. The public is not told live. [12]'},
+ {year:'2024',title:'The backup filter',
+  text:'Most of the violations happened when the paint shop pollution controls broke down or were shut off, and the fumes went straight out. Do you require a backup?',
+  opts:[
+   {side:'comm',label:'Require a backup filter',detail:'A carbon filter holds the fumes whenever the main system is down.',w:{T:-12,L:-6,C:14,P:4},cut:6,
+    res:'Tesla installs backup filters and pauses painting while they go in. It costs money and time, but a breakdown no longer means fumes in the air.'},
+   {side:'econ',label:'Allow venting during repairs',detail:'When the system breaks, painting keeps going until it is fixed.',w:{T:10,L:6,C:-14,P:-2},
+    res:'Production never stops for a breakdown. Every repair window becomes a release window.',
+    hit:'Every breakdown sends paint fumes straight out, and those fumes help form ozone, the main ingredient in smog [7].'}],
+  fact:'The Air District found the paint shop pollution controls kept breaking down, releasing pollution that was supposed to be captured. [1]'},
+ {year:'2026',title:'The notices keep stacking up',
   text:'It is happening again. Between January and early June 2026, the plant gets 45 more violation notices. The fix would slow production for months.',
   opts:[
    {side:'econ',label:'Keep the line moving and fix it on the go',detail:'Protect production and paychecks. Repairs happen around the schedule.',w:{T:16,L:12,C:-14,P:0},
@@ -243,7 +273,7 @@ const rounds=[
    {side:'comm',label:'Slow the paint shop until it is fixed',detail:'Fewer cars roll out until the emissions are under control.',w:{T:-16,L:-12,C:14,P:4},cut:15,
     res:'The paint line runs at reduced speed while new controls go in. Overtime shrinks, and the notices finally start to drop.'}],
   fact:'Reports counted 45 violation notices at the plant in 2026 by June 5. [3]'},
- {year:'Round 5 of 6 · 2026',title:'The new robot line',
+ {year:'2026',title:'The new robot line',
   text:'Tesla picks Fremont for its new Optimus robot line and plans to keep building Model 3 and Model Y there. The city is thrilled about the jobs. Do you attach any conditions?',
   opts:[
    {side:'econ',label:'Fast track it with no strings',detail:'Approve quickly so the jobs and investment land in Fremont.',w:{T:20,L:16,C:-8,P:-6},
@@ -252,7 +282,16 @@ const rounds=[
    {side:'comm',label:'Approve it only with emission cuts and public reports',detail:'Yes to the jobs, but Tesla has to cut pollution and publish its numbers.',w:{T:-8,L:-6,C:8,P:14},cut:4,
     res:'The robot line still comes, just slower. Tesla grumbles about the paperwork, but the public gets regular reports on what the plant puts in the air.'}],
   fact:'In January 2026 the City of Fremont said Tesla chose the factory for its Optimus line and will keep building Model 3 and Model Y there. [11]'},
- {year:'Round 6 of 6 · 2026',title:'The furnace request',
+ {year:'2026',title:'Fumes into hydrogen',
+  text:'A company pitches a pilot that would capture the paint fumes and turn them into hydrogen to make power for the plant. It is new, costly and still being tested.',
+  opts:[
+   {side:'comm',label:'Fund the pilot',detail:'Try turning the fumes into fuel instead of burning or venting them.',w:{T:-6,L:-2,C:8,P:4},cut:3,
+    res:'Part of one paint line is shut down to install the pilot. If it works, the fumes become power instead of pollution.'},
+   {side:'econ',label:'Skip it',detail:'Too risky and expensive. Keep handling fumes the old way.',w:{T:6,L:4,C:-4,P:0},
+    res:'The plant saves the money. The fumes keep getting burned off, or vented when the system breaks.',
+    hit:'Nothing changes at the plant, so the same fumes keep escaping every time the controls fail.'}],
+  fact:'Ford and Detroit Edison tested a system at Ford\'s Dearborn Truck Plant that turned captured paint fumes into hydrogen for a fuel cell. [13]'},
+ {year:'2026',title:'The furnace request',
   text:'Tesla asks to change the emission limits on two aluminum furnaces. Right next door is Bringhurst Elementary: 1,178 students, less than 1,000 feet from the plant, with no air sensor on campus. Parents are packing the meeting.',
   opts:[
    {side:'econ',label:'Approve the new limits',detail:'The furnaces run the way Tesla wants. Production grows.',w:{T:18,L:12,C:-20,P:-8},
@@ -311,7 +350,7 @@ function meters(){
 }
 function dots(){return '<div class="dots" aria-hidden="true">'+rounds.map((r,k)=>'<i class="'+(picks[k]?picks[k].side:(k===i?'now':''))+'"></i>').join('')+'</div>';}
 function intro(){
-  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Six real moments from 2019 to 2026, two choices each, and every choice carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end you get a score. Try to hit 100%.</p><label class="tn" for="team">Your team name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="For example, Team Bringhurst" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your team shows up live on the class board.</p>';
+  card.innerHTML='<p class="step">How to play</p><h2>Is the economy worth the air?</h2><p class="lead">You sit on the board that decides how Fremont handles pollution from the Tesla plant. Ten moments from 2019 to 2026, based on real events, two choices each, and every choice carries a different weight. Protect production and jobs, and the kids next door breathe the cost. Protect the kids, and Tesla slows down, which hits workers, suppliers and local shops too. At the end you get a score. Try to hit 100%.</p><label class="tn" for="team">Your team name</label><div class="tnrow"><input id="team" maxlength="30" autocomplete="off" placeholder="For example, Team Bringhurst" value="'+esc(TEAM)+'"><button class="go" id="start">Start the hearing</button></div><p class="note" id="tnhint">Your team shows up live on the class board.</p>';
   const inp=document.getElementById('team');
   const go=()=>{
     const name=inp.value.replace(/\s+/g,' ').trim().slice(0,30);
@@ -324,7 +363,7 @@ function intro(){
 }
 function show(){
   answered=false;const r=rounds[i];
-  card.innerHTML=dots()+'<p class="step">'+esc(r.year)+' · '+esc(TEAM)+'</p><h2>'+esc(r.title)+'</h2><p class="lead">'+esc(r.text)+'</p><div class="opts">'+r.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+esc(o.label)+'</b><span>'+esc(o.detail)+'</span></button>').join('')+'</div><p class="fact"><strong>Real fact:</strong> '+esc(r.fact)+'</p><div class="result" id="res"></div>';
+  card.innerHTML=dots()+'<p class="step">Round '+(i+1)+' of '+rounds.length+' · '+esc(r.year)+' · '+esc(TEAM)+'</p><h2>'+esc(r.title)+'</h2><p class="lead">'+esc(r.text)+'</p><div class="opts">'+r.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+esc(o.label)+'</b><span>'+esc(o.detail)+'</span></button>').join('')+'</div><p class="fact"><strong>Real fact:</strong> '+esc(r.fact)+'</p><div class="result" id="res"></div>';
   card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
   card.querySelector('.opt').focus({preventScroll:true});
 }
@@ -343,12 +382,12 @@ function choose(k){
   const n=document.getElementById('next');n.onclick=()=>{if(last)end();else{i++;show();}};n.focus({preventScroll:true});
 }
 function end(){
-  const c=picks.filter(p=>p.side==='comm').length,eCount=6-c,cut=picks.reduce((a,p)=>a+p.cut,0);
+  const c=picks.filter(p=>p.side==='comm').length,eCount=rounds.length-c,cut=picks.reduce((a,p)=>a+p.cut,0);
   const kidsWin=M.C>M.L||(M.C===M.L&&c>=3),gap=Math.abs(M.C-M.L),full=gap>=40;
   const h=kidsWin?{who:'Tesla and the economy suffer',color:'var(--econ)',title:full?'Tesla pays the full price':'Tesla takes the hit',text:full?'You sided with the kids almost every time. The sky over Bringhurst clears and families can see real air data. But Tesla eats the cost of new controls, shutdowns and delays, and that pain spreads to the workers, suppliers and shops that depend on the plant.':'The weight of your choices tipped toward the kids. The air is cleaner than it would have been, but not perfect. Tesla is spending money and losing output, and workers and local businesses feel the slowdown.'}
     :{who:'The kids and community suffer',color:'var(--comm)',title:full?'The kids pay the full price':'The neighborhood pays',text:full?'You sided with Tesla almost every time. Production booms, over 20,000 plant jobs stay safe [10] and the local economy wins. But the children at Bringhurst carry the cost: more smog over the playground, no air data, and parents with no proof to fight back with.':'The weight of your choices tipped toward the plant. Jobs stay strong, suppliers stay busy and local shops keep their customers. But the haze hangs over Bringhurst, and families next door are left guessing about the air.'};
   const sc=scoreOf(M);
-  send('done',{round:6,score:sc,picks:picks.map(p=>p.side)});
+  send('done',{round:rounds.length,score:sc,picks:picks.map(p=>p.side)});
   const rows=[['Kids\' health','C','var(--comm)'],['Local economy','L','#d9822b'],['Public informed','P','#3b6fd8'],['Tesla','T','var(--econ)']];
   let body='<div class="score"><div class="big"><strong>'+sc+'%</strong><span>your score</span></div><div class="parts">'+rows.map(r=>'<div class="prow"><span>'+r[0]+' <em>'+Math.round(W[r[1]]*100)+'% of score</em></span><span>'+M[r[1]]+'</span><div class="bar"><i style="width:'+M[r[1]]+'%;background:'+r[2]+'"></i></div></div>').join('')+'</div></div>';
   body+=whoHTML(M,sc);
@@ -357,7 +396,7 @@ function end(){
   else body+='<h3 class="sec">What the economy got</h3><div class="hit money"><b>No production cuts</b>Every shift, supplier order and paycheck tied to the plant stays in place. Tesla says each 100 of its jobs support 50 more in its supply chain and 68 more through local spending [9].</div>';
   if(eCount>0){
     const lines=['ozone forms when the plant\'s VOCs meet sunlight, and it is the main ingredient in smog [7]','kids face more coughing and sore throats, especially on hot, sunny days [6]','kids with asthma, about 1 in 10 nationally [8] or around 118 at Bringhurst, face more flare ups','long term exposure is linked to worse asthma and may help cause it [6]'];
-    body+='<h3 class="sec">What it cost the kids</h3><div class="hit health"><b>'+(eCount>=5?'Full exposure, no protections':eCount>=3?'Heavy exposure':'Some extra exposure')+'</b><ul style="margin:6px 0 0;padding-left:20px">'+lines.slice(0,Math.min(4,eCount)).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    body+='<h3 class="sec">What it cost the kids</h3><div class="hit health"><b>'+(eCount>=8?'Full exposure, no protections':eCount>=5?'Heavy exposure':'Some extra exposure')+'</b><ul style="margin:6px 0 0;padding-left:20px">'+lines.slice(0,Math.min(4,eCount)).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   }else body+='<h3 class="sec">What the kids got</h3><div class="hit health" style="background:light-dark(#e6f5ec,#173024)"><b>Cleaner air and real data</b>Less smog forming near the school, fewer bad air days at recess, and a sensor so parents can check the air themselves.</div>';
   card.innerHTML='<div class="end"><span class="verdict" style="background:'+h.color+'">'+esc(h.who)+'</span><h2>'+esc(h.title)+'</h2><p class="lead" style="margin-top:12px">'+esc(h.text)+'</p></div>'+body+'<p class="step" style="margin-top:18px">Your decisions · '+esc(TEAM)+'</p><ul class="recap">'+picks.map((p,k)=>'<li class="'+p.side+'"><small>'+esc(rounds[k].title)+'</small>'+esc(p.label)+'</li>').join('')+'</ul><button class="go" id="again">Play again</button>';
   document.getElementById('again').onclick=()=>{i=0;M={T:50,L:50,C:50,P:50};picks=[];meters();send('join',{round:0});show();};

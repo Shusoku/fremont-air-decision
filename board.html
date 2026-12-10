@@ -119,8 +119,8 @@ function clean(m){
   if(!id||!team)return null;
   const M=m.M||{},out={type:m.type,id,team,M:{T:num(M.T),L:num(M.L),C:num(M.C),P:num(M.P)}};
   for(const k in out.M)if(out.M[k]===null)out.M[k]=50;
-  out.round=Math.max(0,Math.min(6,parseInt(m.round,10)||0));
-  out.picks=Array.isArray(m.picks)?m.picks.slice(0,6).filter(p=>p==='econ'||p==='comm'):null;
+  out.round=Math.max(0,Math.min(10,parseInt(m.round,10)||0));
+  out.picks=Array.isArray(m.picks)?m.picks.slice(0,10).filter(p=>p==='econ'||p==='comm'):null;
   out.label=typeof m.label==='string'?m.label.slice(0,80):'';
   out.side=m.side==='econ'||m.side==='comm'?m.side:'';
   out.score=num(m.score);
@@ -132,7 +132,7 @@ function apply(m,time){
   if(time<t.time&&m.type!=='join')return;
   t.team=m.team;t.M=m.M;t.time=time;
   if(m.type==='pick'){t.round=m.round;if(m.picks)t.picks=m.picks;t.last=m.label;t.side=m.side;t.done=false;}
-  if(m.type==='done'){t.round=6;if(m.picks)t.picks=m.picks;t.done=true;t.score=m.score;}
+  if(m.type==='done'){t.round=m.round||10;if(m.picks)t.picks=m.picks;t.done=true;t.score=m.score;}
   flashIds.add(m.id);
 }
 function render(){
@@ -146,8 +146,8 @@ function render(){
   if(!list.length){grid.innerHTML='<div class="empty"><h2>Waiting for teams</h2>Scan the code to join. Each team shows up here the moment it starts.</div>';return;}
   const bars=[['Kids\' health','C','var(--comm)'],['Local economy','L','var(--econ-m)'],['Public informed','P','var(--pub)'],['Tesla','T','var(--econ)']];
   grid.innerHTML=list.map((t,n)=>{
-    const dots='<div class="dots" aria-hidden="true">'+[0,1,2,3,4,5].map(k=>'<i class="'+(t.picks[k]||'')+'"></i>').join('')+'</div>';
-    const status=t.done?'<p class="status done">Finished all 6 rounds</p>':'<p class="status">'+(t.round===0?'Just started':'Round '+t.round+' of 6 done')+'</p>';
+    const dots='<div class="dots" aria-hidden="true">'+[0,1,2,3,4,5,6,7,8,9].map(k=>'<i class="'+(t.picks[k]||'')+'"></i>').join('')+'</div>';
+    const status=t.done?'<p class="status done">Finished all 10 rounds</p>':'<p class="status">'+(t.round===0?'Just started':'Round '+t.round+' of 10 done')+'</p>';
     const sc=t.done?'<div class="sc"><strong>'+t.score+'%</strong><span>score</span></div>':'';
     const meters=bars.map(b=>'<div class="m"><span>'+b[0]+'</span><div class="bar"><i style="width:'+t.M[b[1]]+'%;background:'+b[2]+'"></i></div><span>'+t.M[b[1]]+'</span></div>').join('');
     const nm={C:'Kids\' health',L:'Local economy',P:'Public informed',T:'Tesla'};
