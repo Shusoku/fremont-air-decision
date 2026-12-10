@@ -32,6 +32,11 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--muted)}
 .stats strong{color:var(--ink);font-size:20px;margin-right:6px;font-variant-numeric:tabular-nums}
+.final{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px 26px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;animation:pop .6s ease-out}
+.final h2{font-size:clamp(26px,3.4vw,40px);flex:1 1 320px}
+.final .avg{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(56px,8vw,96px);line-height:1}
+.final .split{display:flex;gap:10px}.final .split b{padding:6px 14px;border-radius:999px;color:#fff;font-size:18px}.final .split .y{background:var(--econ)}.final .split .n{background:var(--comm)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .team{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;position:relative}
 .team.flash{animation:flash 1.4s ease-out}
@@ -54,6 +59,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
 .who{font-size:13px;margin:10px 0 0;display:grid;gap:4px}
 .who span{padding:4px 8px;border-radius:8px}
 .who .g{background:light-dark(#e6f5ec,#173024)}.who .b{background:light-dark(#fdecea,#3a1d1f)}
+.ans{display:block;margin-top:6px;padding:3px 12px;border-radius:999px;color:#fff;font-size:15px;text-align:center}.ans.yes{background:var(--econ)}.ans.no{background:var(--comm)}
 .last{font-size:13px;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px}
 .last b{color:var(--ink)}
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;border:2px dashed var(--line);border-radius:18px;color:var(--muted)}
@@ -79,6 +85,7 @@ button:focus-visible{outline:3px solid var(--school);outline-offset:3px}
       <div><b>Scan to play</b><a id="joinlink" href="./">Open the game</a><small>Enter your team name, then start.</small></div>
     </div>
   </header>
+  <div class="final" id="final" hidden></div>
   <div class="stats" id="stats"></div>
   <section class="grid" id="grid" aria-live="polite"></section>
   <div class="legend">
@@ -119,20 +126,21 @@ function clean(m){
   if(!id||!team)return null;
   const M=m.M||{},out={type:m.type,id,team,M:{T:num(M.T),L:num(M.L),C:num(M.C),P:num(M.P)}};
   for(const k in out.M)if(out.M[k]===null)out.M[k]=50;
-  out.round=Math.max(0,Math.min(10,parseInt(m.round,10)||0));
-  out.picks=Array.isArray(m.picks)?m.picks.slice(0,10).filter(p=>p==='econ'||p==='comm'):null;
+  out.round=Math.max(0,Math.min(4,parseInt(m.round,10)||0));
+  out.picks=Array.isArray(m.picks)?m.picks.slice(0,4).filter(p=>p==='econ'||p==='comm'):null;
   out.label=typeof m.label==='string'?m.label.slice(0,80):'';
   out.side=m.side==='econ'||m.side==='comm'?m.side:'';
   out.score=num(m.score);
+  out.answer=m.answer==='yes'||m.answer==='no'?m.answer:'';
   return ['join','pick','done'].includes(out.type)?out:null;
 }
 function apply(m,time){
   let t=teams[m.id];
-  if(!t||m.type==='join')t=teams[m.id]={team:m.team,round:0,picks:[],M:m.M,done:false,score:null,last:'',side:'',time:0};
+  if(!t||m.type==='join')t=teams[m.id]={team:m.team,round:0,picks:[],M:m.M,done:false,score:null,answer:'',last:'',side:'',time:0};
   if(time<t.time&&m.type!=='join')return;
   t.team=m.team;t.M=m.M;t.time=time;
   if(m.type==='pick'){t.round=m.round;if(m.picks)t.picks=m.picks;t.last=m.label;t.side=m.side;t.done=false;}
-  if(m.type==='done'){t.round=m.round||10;if(m.picks)t.picks=m.picks;t.done=true;t.score=m.score;}
+  if(m.type==='done'){t.round=m.round||4;t.answer=m.answer;if(m.picks)t.picks=m.picks;t.done=true;t.score=m.score;}
   flashIds.add(m.id);
 }
 function render(){
@@ -141,14 +149,20 @@ function render(){
   list.sort((a,b)=>(b.done-a.done)||(a.done?(b.score-a.score):(b.round-a.round))||a.team.localeCompare(b.team));
   const done=list.filter(t=>t.done),avg=done.length?Math.round(done.reduce((s,t)=>s+t.score,0)/done.length):null;
   let kids=0,tesla=0;list.forEach(t=>t.picks.forEach(p=>p==='comm'?kids++:tesla++));
-  document.getElementById('stats').innerHTML='<div><strong>'+list.length+'</strong>teams playing</div><div><strong>'+done.length+'</strong>finished</div>'+(avg!==null?'<div><strong>'+avg+'%</strong>average score</div>':'')+'<div><strong>'+kids+'</strong>choices for the kids</div><div><strong>'+tesla+'</strong>choices for Tesla</div>';
+  document.getElementById('stats').innerHTML='<div><strong>'+list.length+'</strong>teams playing</div><div><strong>'+done.length+'</strong>finished</div>'+(avg!==null?'<div><strong>'+avg+'%</strong>average score</div>':'')+'<div><strong>'+list.filter(t=>t.answer==='yes').length+'</strong>said YES</div><div><strong>'+list.filter(t=>t.answer==='no').length+'</strong>said NO</div><div><strong>'+kids+'</strong>choices for the kids</div><div><strong>'+tesla+'</strong>choices for Tesla</div>';
+  const fin=document.getElementById('final');
+  if(list.length&&done.length===list.length){
+    const y=list.filter(t=>t.answer==='yes').length,n=list.filter(t=>t.answer==='no').length;
+    fin.innerHTML='<h2>Everyone is done.<br>Class average score</h2><div class="avg">'+avg+'%</div><div class="split"><b class="y">'+y+' YES</b><b class="n">'+n+' NO</b></div>';
+    fin.hidden=false;
+  }else fin.hidden=true;
   const grid=document.getElementById('grid');
   if(!list.length){grid.innerHTML='<div class="empty"><h2>Waiting for teams</h2>Scan the code to join. Each team shows up here the moment it starts.</div>';return;}
   const bars=[['Kids\' health','C','var(--comm)'],['Local economy','L','var(--econ-m)'],['Public informed','P','var(--pub)'],['Tesla','T','var(--econ)']];
   grid.innerHTML=list.map((t,n)=>{
-    const dots='<div class="dots" aria-hidden="true">'+[0,1,2,3,4,5,6,7,8,9].map(k=>'<i class="'+(t.picks[k]||'')+'"></i>').join('')+'</div>';
-    const status=t.done?'<p class="status done">Finished all 10 rounds</p>':'<p class="status">'+(t.round===0?'Just started':'Round '+t.round+' of 10 done')+'</p>';
-    const sc=t.done?'<div class="sc"><strong>'+t.score+'%</strong><span>score</span></div>':'';
+    const dots='<div class="dots" aria-hidden="true">'+[0,1,2,3].map(k=>'<i class="'+(t.picks[k]||'')+'"></i>').join('')+'</div>';
+    const status=t.done?'<p class="status done">Finished all 4 rounds</p>':'<p class="status">'+(t.round===0?'Just started':'Round '+t.round+' of 4 done')+'</p>';
+    const sc=t.done?'<div class="sc"><strong>'+t.score+'%</strong><span>score</span>'+(t.answer?'<b class="ans '+t.answer+'">'+t.answer.toUpperCase()+'</b>':'')+'</div>':'';
     const meters=bars.map(b=>'<div class="m"><span>'+b[0]+'</span><div class="bar"><i style="width:'+t.M[b[1]]+'%;background:'+b[2]+'"></i></div><span>'+t.M[b[1]]+'</span></div>').join('');
     const nm={C:'Kids\' health',L:'Local economy',P:'Public informed',T:'Tesla'};
     const ks=['C','L','P','T'],gain=ks.filter(k=>t.M[k]>=60),loss=ks.filter(k=>t.M[k]<=40);
